@@ -108,7 +108,7 @@ class CorpusSnapshotTests(unittest.TestCase):
             w = SyntheticWorkspace(Path(tmp))
             folder, pdf, _ = w.add_document("fictional_pdf_1", year=None)
             data, manifest = snapshot.prepare_snapshot(w.manifest_bytes(), w.raw_pdf, [folder])
-            out = Path(tmp) / "snapshot"
+            out = Path(tmp) / "corpus_snapshots" / "undated-v1"
             snapshot.export_snapshot(out, data, manifest)
             result = verifier.verify_snapshot_directory(out)
             self.assertTrue(result["valid"])
