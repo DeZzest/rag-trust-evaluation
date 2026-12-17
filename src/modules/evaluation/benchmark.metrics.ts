@@ -24,6 +24,7 @@ export interface BenchmarkMetrics {
   totalClaims: number;
   accuracy: number;
   macroF1: number;
+  weightedF1: number;
   perClass: Record<GoldVerdict, ClassMetrics>;
   confusionMatrix: Record<GoldVerdict, Record<GoldVerdict, number>>;
   // Critical false negatives: expert says contradicted, model says otherwise.
@@ -90,6 +91,7 @@ export function scoreClaimPredictions(
     totalClaims,
     accuracy: correct / totalClaims,
     macroF1: CLASSES.reduce((n, cls) => n + perClass[cls].f1, 0) / CLASSES.length,
+    weightedF1: CLASSES.reduce((n, cls) => n + perClass[cls].f1 * perClass[cls].support, 0) / totalClaims,
     perClass,
     confusionMatrix,
     missedContradictions,

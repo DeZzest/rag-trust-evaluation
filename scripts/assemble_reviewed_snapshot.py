@@ -15,7 +15,7 @@ import sys
 from pathlib import Path
 from urllib.parse import urlsplit
 
-from ocr_review_export import informative, render_structured, sha256, split_page, check_timestamp
+from ocr_review_export import informative, render_structured, sha256, split_page, check_timestamp, validate_archived_year
 from ocr_stage import locate_cached_pdf
 
 SNAPSHOT_SCHEMA = "corpus-snapshot/1"
@@ -118,7 +118,9 @@ def checked_document(reviewed_dir: Path, manifest_documents: dict[str, dict],
     for field in ("stagingFileSha256", "reviewFileSha256"):
         check_sha(sidecar.get(field), field)
     version = name(sidecar.get("documentVersion"), "documentVersion")
-    doc_year = year_value(sidecar.get("verifiedDocumentYear"), "verifiedDocumentYear")
+    if "verifiedDocumentYear" not in sidecar:
+        fail("provenance: missing explicit year")
+    doc_year = validate_archived_year(sidecar["verifiedDocumentYear"], version, source_pdf_sha, sidecar.get("versionEvidenceNote"))
     version_note = name(sidecar.get("versionEvidenceNote"), "versionEvidenceNote")
     version_reviewer = name(sidecar.get("versionReviewerId"), "versionReviewerId")
     category = name(sidecar.get("category"), "category")
@@ -176,8 +178,7 @@ def checked_document(reviewed_dir: Path, manifest_documents: dict[str, dict],
     metadata = {
         "documentId": doc_id,
         "documentVersion": version,
-        "year": doc_year,
-        "verifiedDocumentYear": doc_year,
+        **({"year": doc_year, "verifiedDocumentYear": doc_year} if doc_year is not None else {}),
         "category": category,
         "documentType": category,
         "documentTitle": source["documentTitle"],
