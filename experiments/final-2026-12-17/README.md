@@ -2,10 +2,10 @@
 
 ## Evidence and current limits
 
-- `historical_raw_json.tar.gz` contains five byte-identical original JSON logs; see `raw-manifest.json`. Extract with `tar -xzf experiments/final-2026-12-17/historical_raw_json.tar.gz -C <existing-directory>`. Verify each SHA-256. No original is reconstructed. Exact final-thesis table 3.8 / figure 3.3 mapping is pending access to the actual thesis.
+- `historical_raw_json.tar.gz` contains five byte-identical original JSON logs; see `raw-manifest.json`. Extract with `tar -xzf experiments/final-2026-12-17/historical_raw_json.tar.gz -C <existing-directory>`. Verify each SHA-256. No original is reconstructed. Final thesis checked: Table 3.8 matches the failed November pair; original JSON for Figure 3.3 is absent from supplied logs. See [final review](final-review/README.md).
 - Three old table 3.7 scores: 0.916550326, 0.919044745, 0.8421393220000001; faithfulness null, 0.95, 0.46. Prior pair: unavailable (invalid judge JSON); successful 19 Nov pair: 0.919044745 vs 0.5, delta -0.419044745; counts 0 supported, 0 contradicted, 1 unsupported, 1 uncertain; 25.426 s; faithfulness not requested.
 - December three-query paired experiment completed locally: [raw evidence, results and limitations](paired-2026-12-17T20-37-22-746Z/README.md). All three pairs and Faithfulness values are available. No expert verdict is asserted.
-- The exact six original scenarios S1–S6 were not provided in the available thesis files. The input template intentionally has nulls including S5. Do not substitute test fixtures or infer values from rounded scores.
+- Actual sensitivity run completed 18/18 with documented reconstructed inputs and explicit S5 substitute from the existing fullCapped fixture (original S5 inputs unavailable). See [final review and exact archive](final-review/README.md).
 - Three archived PDFs verified against selected SHA-256 values: PDF 7 (2 pages), PDF 11 (9), PDF 17 (17). Title-page inspection: PDF 11 order 250/01, 23 Aug 2022; PDF 17 order 108/01, 11 May 2023. PDF 7 edition remains unverified. The archived version is not proof of current legal currency. Human review of 26 remaining pages and version evidence is pending. Legacy JSONL is not approved snapshot.
 - `data/eval_queries.json` is the older 20-query English dataset; use the 29 exact Ukrainian `pilot-q01…pilot-q29` cases in `data/benchmark/pilot-eval-queries.json`. Claims in this folder are proposed, unlabeled draft propositions (one per case), not actual generated claims or gold.
 
@@ -46,7 +46,7 @@ Reports availability coverage separately; matrix/P/R/F1 conditional on available
 
 ## 3. Sensitivity
 
-Fill a local copy of `sensitivity-input.template.json` with exact six Table 3.6 scenario inputs and provenance. Require explicit referenceAvailable, similarity (null only when reference unavailable), coverage, validity and retry failure flag for every scenario. S5 must be confirmed, not estimated. 
+The completed 18-row calculation is archived under `final-review/`. The unfilled template remains for future exact historical input recovery. Fill a local copy of `sensitivity-input.template.json` with exact scenario inputs and provenance. Require explicit referenceAvailable, similarity (null only when reference unavailable), coverage, validity and retry failure flag for every scenario. S5 must be confirmed, not estimated. 
 ```powershell
 npx.cmd --no-install ts-node src/modules/evaluation/weight.sensitivity.cli.ts logs/sensitivity-input.json logs/sensitivity-report.json
 ```

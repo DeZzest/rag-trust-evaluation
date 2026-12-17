@@ -1,0 +1,15 @@
+{
+  "archive": "sensitivity-exact.tar.gz",
+  "archiveSha256": "7b13630b838cd1086c3a707867aa2a9cce4552da57b964d22687314ddf7c13ff",
+  "codeCommit": "9cd43fe3593aa99faf49bc577dcaf9435482893a",
+  "sourceGitBlobs": {
+    "src/modules/rag/trust.score.ts": "7c46a660f6e47080246943cd6434cc600113b232",
+    "src/modules/evaluation/weight.sensitivity.cli.ts": "56f10fdb0055b1a7ffe024ac31dabd0c3ceb6c28"
+  },
+  "files": {
+    "sensitivity-input.json": "2c64f7f9f91eee5430d53649ec5dda6fcbf70cac21bd5de0608e14df02beccc9",
+    "sensitivity-report.json": "1a4c1620dc871dd588b34ffb3a621a9958de5491c8822b81a89e424cbc0eb21b",
+    "sensitivity-summary.csv": "ca517fedcf5dda22572cf049c0e0d0f53da0bfdd8bbc3f166f1ecc5a7d23b780"
+  },
+  "execution": "Actual ts-node run on byte-identical files (verified git hash-object), transpile-only in isolated environment; 18/18 computed; no Ollama inference. CI already validates TypeScript on main."
+}
