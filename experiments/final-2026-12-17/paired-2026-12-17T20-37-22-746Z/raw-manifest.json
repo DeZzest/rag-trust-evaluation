@@ -1,0 +1,33 @@
+{
+  "archive": "raw_json.tar.gz",
+  "archiveSha256": "074b01196414908f76aa4ac765dfd51dde5b282a4e162da09ae93b6c0c643a53",
+  "originalUploadSha256": "664736c11982dcc9d3cc85ca9499d243e0165ee205264a8ab8a625fbd162b214",
+  "source": "User-supplied local experiment archive, 2026-12-17T20-37-22-746Z; five new JSON files copied byte-for-byte; historical duplicates already archived in PR38.",
+  "files": [
+    {
+      "file": "configuration.json",
+      "bytes": 2764,
+      "sha256": "4f86121232c17e2987753f89032b0cfb77c7bce1587f791e9a72f6135e24f87a"
+    },
+    {
+      "file": "summary.json",
+      "bytes": 8295,
+      "sha256": "99c39086033708dda93ecfd0e1d43b033aa7d8cd4bbd4ce68df48e6de798eb0f"
+    },
+    {
+      "file": "T1.json",
+      "bytes": 19055,
+      "sha256": "f26cf1b8c21413b93ab1fecd1960587356f2ff4822e87250c886bd6e9bdcbfc1"
+    },
+    {
+      "file": "T2.json",
+      "bytes": 21648,
+      "sha256": "8cf7296f4f8bc3c4d17c0607d86d6599f079e9fe0586ffb1295ec53afe8cc18b"
+    },
+    {
+      "file": "T3.json",
+      "bytes": 13620,
+      "sha256": "c0bc2795c6b9da327875248e1568eb5f12f9787cdf89a3975c5fa8c437572041"
+    }
+  ]
+}
