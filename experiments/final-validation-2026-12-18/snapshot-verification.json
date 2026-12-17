@@ -1,0 +1,9 @@
+{
+  "valid": true,
+  "corpusSnapshotId": "sha256:d0e4748379c00012deeeaa3ba140ac187def2c7a381a468d5fcdb18d42a295db",
+  "documentCount": 3,
+  "chunkCount": 89,
+  "completeForPdfManifest": true,
+  "ingestedSha256": "50a401a1ea18f5b7ac463220e49e8c06b5a2d35600152523ee71a72608d3c005",
+  "warning": "Artifact consistency only. Human review and normative validity are not independently established."
+}

@@ -1,0 +1,7 @@
+{
+  "byteIdenticalRebuild": true,
+  "files": [
+    "snapshot_manifest.json",
+    "ingested_corpus.jsonl"
+  ]
+}

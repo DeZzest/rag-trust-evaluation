@@ -1,0 +1,5 @@
+class,precision,recall,f1,support,predicted,tp,fp,fn
+supported,0.9,0.36,0.5142857142857143,25,10,9,1,16
+contradicted,0,0,0,2,0,0,0,2
+unsupported,0,0,0,2,0,0,0,2
+uncertain,0,0,0,0,19,0,19,0
