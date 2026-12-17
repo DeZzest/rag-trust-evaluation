@@ -99,6 +99,28 @@ function testInputValidation(): void {
   assert.throws(() => auditCorpusReadiness(corpus, {}), /annotation queue schema/);
 }
 
+function testTaggedSnapshot(): void {
+  const identity = "sha256:" + "a".repeat(64);
+  const tagged = corpus.trim().split("\n").map(line => {
+    const row = JSON.parse(line);
+    row.metadata.corpusSnapshotId = identity;
+    return JSON.stringify(row);
+  }).join("\n") + "\n";
+  const q = prepareAnnotationQueue(tagged, queries);
+  assert.equal(q.corpusSnapshotId, identity);
+  assert.notEqual(q.ingestedSha256, identity.slice(7));
+  assert.equal(auditCorpusReadiness(tagged, q).queue.caseCount, 3);
+  assert.throws(() => auditCorpusReadiness(tagged, {
+    ...q, corpusSnapshotId: "sha256:" + "b".repeat(64)
+  }), /snapshot SHA-256 mismatch/);
+  assert.throws(() => auditCorpusReadiness(tagged + "\n", q), /snapshot SHA-256 mismatch/);
+  const mixed = tagged + corpus;
+  const crypto = require("crypto") as typeof import("crypto");
+  assert.throws(() => auditCorpusReadiness(mixed, {
+    ...q, ingestedSha256: crypto.createHash("sha256").update(mixed).digest("hex")
+  }), /snapshot SHA-256 mismatch/);
+}
 testReadiness();
 testInputValidation();
+testTaggedSnapshot();
 console.log("Corpus readiness checks passed (synthetic fixtures only).");

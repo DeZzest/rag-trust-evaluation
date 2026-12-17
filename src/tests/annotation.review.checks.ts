@@ -157,6 +157,16 @@ function testRejections() {
   }, /invalid verdict/);
 }
 
+function testReviewedIdentityDistinctFromJsonlHash(): void {
+  const { queue, review } = syntheticInputs();
+  // Offline review binds the two recorded identities; audit the actual
+  // snapshot JSONL separately before adjudication.
+  queue.corpusSnapshotId = "sha256:" + "a".repeat(64);
+  review.corpusSnapshotId = queue.corpusSnapshotId;
+  assert.notEqual(queue.ingestedSha256, queue.corpusSnapshotId.slice(7));
+  assert.equal(buildAdjudicatedGold(queue, review).gold.corpusSnapshotId, queue.corpusSnapshotId);
+}
 testAdjudicationAndKappa();
 testRejections();
+testReviewedIdentityDistinctFromJsonlHash();
 console.log("Annotation adjudication checks passed (synthetic fixtures only).");

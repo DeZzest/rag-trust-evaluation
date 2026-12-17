@@ -1,0 +1,37 @@
+{
+  "archive": "historical_raw_json.tar.gz",
+  "archiveSha256": "9de6e09cdb569a8d00d0d8c65e92fd67ac97f102c7e9a8d3281aa6d3f7ea219b",
+  "files": [
+    {
+      "file": "rag-answer.json",
+      "bytes": 8411,
+      "sha256": "a436aa4e07003582567e1f48243dce4c7b203dc21cac40f3901dd5a4062059c6"
+    },
+    {
+      "file": "rag-answer (1).json",
+      "bytes": 8616,
+      "sha256": "cf93d47eee26a2ab31ed653856bf7c3d2272916d448c77458b6f970060f2968e"
+    },
+    {
+      "file": "2026.json",
+      "bytes": 9131,
+      "sha256": "82815a1d30b637b5720020e57ddaa92240f8a14e1f3bd9f51c4516ffbc957103"
+    },
+    {
+      "file": "stage19-paired-demo-20261119T173435Z.json",
+      "bytes": 16786,
+      "sha256": "5925fa343a7bdfa607f1e6d6ee4328b31b0bfb2de0431c853de509751c701b42"
+    },
+    {
+      "file": "stage19-paired-demo-20261119T180007Z.json",
+      "bytes": 16818,
+      "sha256": "e1af8ceef38bdff41e8290a027fc5bdef061a0e3ba15e3142684df42486200d2"
+    }
+  ],
+  "mapping": "Table 3.7: first three exports; table 3.8 / figure 3.3: two paired runs are available as source candidates; exact correspondence to thesis figures cannot be certified without the final thesis.",
+  "missing": [
+    "Exact table 3.6 input parameters S1-S6 including S5",
+    "Additional original logs, if any, underlying table 3.8/figure 3.3",
+    "New December local RAG runs and independent human ratings"
+  ]
+}

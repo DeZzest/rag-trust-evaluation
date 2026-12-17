@@ -83,7 +83,7 @@ function validateQueue(input: unknown): AnnotationQueue {
   const corpusSnapshotId = stringField(q.corpusSnapshotId, "queue.corpusSnapshotId");
   const ingestedSha256 = stringField(q.ingestedSha256, "queue.ingestedSha256");
   if (!/^[a-f0-9]{64}$/.test(ingestedSha256) ||
-      corpusSnapshotId !== "sha256:" + ingestedSha256) {
+      !/^sha256:[a-f0-9]{64}$/.test(corpusSnapshotId)) {
     throw new Error("queue: inconsistent corpus snapshot");
   }
   if (!/^[a-f0-9]{64}$/.test(stringField(q.queriesSha256, "queue.queriesSha256"))) {

@@ -95,3 +95,26 @@ Set `VITE_API_BASE_URL` if backend runs on a non-default host/port.
 ```bash
 npm run test:phase3
 ```
+
+## Reviewed PDF corpus and reproducible experiments (December 2026)
+
+This repository has two distinct paths: legacy HTML/PDF ingestion for demonstrations and a reviewed OCR snapshot for controlled research. Legacy collections are not verified snapshots.
+
+Install Node.js/npm, Python 3, Poppler (`pdfinfo`, `pdftotext`, `pdftoppm`), Tesseract with `ukr` and `eng` traineddata AND the `configs/tsv` file when using a custom TESSDATA_PREFIX. Install Docker/Compose and Ollama. Check `tesseract --list-langs`, `python --version`, and `npm ci`. Start Ollama, pull `llama3.2` and `nomic-embed-text`, then `docker compose up -d chromadb`. The older compose healthcheck may not reflect the v2 API; verify `/api/v2/heartbeat`. Initialize the default DB when missing using the existing ensureDatabaseExists function (see stage18 guide and code). Never delete/reindex the existing demo just to rerun an experiment.
+
+### Controlled OCR workflow
+
+1. Stage real source PDF with `npm run ocr:stage -- --manifest <manifest.json> --raw-pdf <dir> --document-id <id>`. Native text is preferred; low-text pages use Tesseract.
+2. Create worksheet: `npm run ocr:review-template -- --staging <id.ocr.json> --output <id.review.json>`.
+3. Human checks each page against original, records explicit approved/excluded, actual reviewer/time and verified archived edition evidence. No automatic approval. Export using `npm run ocr:review-export -- --staging <...> --review <...> --pdf <...> --output-dir <reviewed-dir>`.
+4. Assemble `npm run corpus:snapshot -- --manifest <manifest> --raw-pdf <dir> --reviewed-dir <reviewed-dir> --output-dir <snapshot-dir>` (repeat reviewed-dir per document). Verify with `npm run corpus:verify -- --snapshot-dir <snapshot-dir>`.
+5. Dry run `npm run corpus:index-snapshot -- --snapshot-dir <snapshot-dir> --expected-snapshot <exact sha256:id>`; add `--execute` only once verified, and `--allow-partial` only for explicitly approved partial corpus. Snapshot index is create-only, separate from legacy. Keep embedding tag fixed.
+6. Set backend `RAG_APPROVED_SNAPSHOT_DIR`, `RAG_APPROVED_SNAPSHOT_ID`, and explicit `RAG_ALLOW_PARTIAL_SNAPSHOT=true` if applicable; use POST /rag/query/snapshot. See [snapshot protocol](docs/snapshot-bound-rag-protocol.md) and [index audit](docs/snapshot-chroma-audit-protocol.md).
+
+### Models and final experiment
+
+`EVAL_MODEL` defaults to `mistral` for the multimodel evaluation service; the Ollama evaluation configuration also defaults to mistral. Ordinary RAG generation defaults to llama3.2. These are distinct defaults, not evidence of the model used in an actual run. November recorded paired runs explicitly requested llama3.2 for both generation and claim evaluation, with nomic-embed-text embeddings; the December runner explicitly sets the same tags and records available model digests. Pass evaluationModel explicitly for comparability.
+
+The older 20-query English set is separate from the 29 Ukrainian provisional pilot queries. See [final experiment handoff](experiments/final-2026-12-17/README.md) for the three original questions, archived logs, independent rating templates and sensitivity calculation. Run `npm run test:phase3`, `npm run test:benchmark`, `npm run test:ocr` and snapshot/embedding/claim-aware checks as configured in CI. Green CI is not an experiment or expert gold.
+
+Raw logs: five original November JSON files are in the explicit experiment archive; new local runs and human evaluations remain pending, with no fabricated values.

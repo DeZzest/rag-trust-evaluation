@@ -11,6 +11,8 @@ export interface CandidateSource {
   text: string;
   contentSha256: string;
   ingestedLineNumber: number;
+  pageNumber?: number;
+  documentVersion?: string;
   versionVerified: false;
 }
 
@@ -140,6 +142,9 @@ function parseChunks(jsonl: string): ParsedCorpus {
         text: body,
         contentSha256,
         ingestedLineNumber: i + 1,
+        ...(typeof md.pageNumber === "number" && Number.isInteger(md.pageNumber) && md.pageNumber > 0
+          ? { pageNumber: md.pageNumber } : {}),
+        ...(optionalText(md.documentVersion) ? { documentVersion: optionalText(md.documentVersion) } : {}),
         versionVerified: false,
       },
     });
