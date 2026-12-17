@@ -28,10 +28,12 @@
       "sha256": "e1af8ceef38bdff41e8290a027fc5bdef061a0e3ba15e3142684df42486200d2"
     }
   ],
-  "mapping": "Table 3.7: first three exports; table 3.8 / figure 3.3: two paired runs are available as source candidates; exact correspondence to thesis figures cannot be certified without the final thesis.",
+  "mapping": "Table 3.7: first three exports, exact scores, faithfulness and times match supplied final thesis. Table 3.8: stage19-paired-demo-20261119T173435Z.json (17:34:35 UTC, score 0.919044745, unavailable/invalid JSON, 25427 ms). stage19-paired-demo-20261119T180007Z.json is a separate successful November pair. Figure 3.3: 91.7% Trust, 80% Faithfulness, 11630 ms; no matching raw JSON among supplied original logs.",
   "missing": [
-    "Exact table 3.6 input parameters S1-S6 including S5",
-    "Additional original logs, if any, underlying table 3.8/figure 3.3",
-    "New December local RAG runs and independent human ratings"
-  ]
+    "Original input vector of historical S5; explicit all-ones fullCapped fixture used in new reproducible test; other omitted inputs reconstructed from thesis text and scores.",
+    "Original JSON for figure 3.3 not supplied; screenshot only, no reconstruction.",
+    "Independent human ratings and verified reviewed snapshot are not available."
+  ],
+  "decemberArchive": "paired-2026-12-17T20-37-22-746Z/raw_json.tar.gz",
+  "sensitivityArchive": "final-review/sensitivity-exact.tar.gz"
 }

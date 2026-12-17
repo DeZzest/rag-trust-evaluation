@@ -1,0 +1,284 @@
+{
+  "status": "preliminary_AI_assisted_single_reviewer_not_human_gold",
+  "reviewer": "ChatGPT GPT-6.2",
+  "date": "2026-12-17",
+  "scope": "29 predefined proposed claims, not RAG-generated claim segmentation. Derived compact publication of single AI source audit. Evidence quotes checked against normalized candidate page texts; no human review of all source pages, no legal validity assertion. Do not show these judgments to independent raters.",
+  "counts": {
+    "supported": 25,
+    "contradicted": 2,
+    "unsupported": 2,
+    "uncertain": 0
+  },
+  "humanRatings": 0,
+  "kappa": null,
+  "gold": null,
+  "precision": null,
+  "recall": null,
+  "f1": null,
+  "rows": [
+    {
+      "id": "pilot-q01",
+      "claimId": "c01",
+      "claim": "Мовою освітнього процесу у закладах вищої освіти є державна мова.",
+      "aiVerdict": "supported",
+      "documentId": "lute_regulations_2026_pdf_7",
+      "pageNumber": 1,
+      "evidenceQuote": "Мовою освітнього процесу в закладах вищої освіти є державна мова."
+    },
+    {
+      "id": "pilot-q02",
+      "claimId": "c01",
+      "claim": "ЗВО може проводити контрольні заходи англійською мовою, якщо всі здобувачі, які вивчають відповідні дисципліни, володіють англійською мовою.",
+      "aiVerdict": "supported",
+      "documentId": "lute_regulations_2026_pdf_7",
+      "pageNumber": 1,
+      "evidenceQuote": "проведення контрольних заходів англійською мовою, за умови що всі здобувачі освіти, які вивчають відповідні дисципліни, володіють англійською мовою."
+    },
+    {
+      "id": "pilot-q03",
+      "claimId": "c01",
+      "claim": "За письмовим зверненням одного чи більше студентів ЗВО забезпечує переклад державною мовою.",
+      "aiVerdict": "supported",
+      "documentId": "lute_regulations_2026_pdf_7",
+      "pageNumber": 1,
+      "evidenceQuote": "У разі якщо є письмове звернення від одного чи більше студентів, заклад вищої освіти забезпечує переклад державною мовою."
+    },
+    {
+      "id": "pilot-q04",
+      "claimId": "c01",
+      "claim": "Пункт 8.3 Статуту ЛТЕУ передбачає викладання державною мовою.",
+      "aiVerdict": "supported",
+      "documentId": "lute_regulations_2026_pdf_7",
+      "pageNumber": 1,
+      "evidenceQuote": "зазначено, що мовою викладання в Університеті є державна мова."
+    },
+    {
+      "id": "pilot-q05",
+      "claimId": "c01",
+      "claim": "Університет забезпечує вивчення державної мови іноземними здобувачами як окремої дисципліни.",
+      "aiVerdict": "supported",
+      "documentId": "lute_regulations_2026_pdf_7",
+      "pageNumber": 2,
+      "evidenceQuote": "Університет забезпечує вивчення такими особами державної мови як окремої навчальної дисципліни."
+    },
+    {
+      "id": "pilot-q06",
+      "claimId": "c01",
+      "claim": "Перелік іноземних мов викладання, згідно з п. 10.1 наведеного Положення, визначає Вчена рада університету.",
+      "aiVerdict": "supported",
+      "documentId": "lute_regulations_2026_pdf_7",
+      "pageNumber": 2,
+      "evidenceQuote": "Перелік іноземних мов, якими здійснюється викладання навчальних дисциплін, визначається Вченою радою Університету."
+    },
+    {
+      "id": "pilot-q07",
+      "claimId": "c01",
+      "claim": "Метою Положення є вдосконалення організації розроблення, впровадження та супроводження освітніх програм.",
+      "aiVerdict": "supported",
+      "documentId": "lute_regulations_2026_pdf_11",
+      "pageNumber": 3,
+      "evidenceQuote": "Метою Положення є вдосконалення організації розроблення, впровадження та супроводження освітніх програм та навчальних планів"
+    },
+    {
+      "id": "pilot-q08",
+      "claimId": "c01",
+      "claim": "Робочу групу очолює гарант освітньої програми.",
+      "aiVerdict": "supported",
+      "documentId": "lute_regulations_2026_pdf_11",
+      "pageNumber": 3,
+      "evidenceQuote": "Робочу групу очолює керівник групи (гарант освітньої програми)."
+    },
+    {
+      "id": "pilot-q09",
+      "claimId": "c01",
+      "claim": "Робоча група визначається наказом ректора ЛТЕУ.",
+      "aiVerdict": "supported",
+      "documentId": "lute_regulations_2026_pdf_11",
+      "pageNumber": 4,
+      "evidenceQuote": "Робоча група – це визначена наказом ректора ЛТЕУ група"
+    },
+    {
+      "id": "pilot-q10",
+      "claimId": "c01",
+      "claim": "Для бакалаврського рівня у складі робочої групи мають бути не менш як три НПП з науковим ступенем та/або вченим званням.",
+      "aiVerdict": "supported",
+      "documentId": "lute_regulations_2026_pdf_11",
+      "pageNumber": 4,
+      "evidenceQuote": "бути не менш як три особи зі складу НПП, які мають науковий ступінь та/або вчене звання."
+    },
+    {
+      "id": "pilot-q11",
+      "claimId": "c01",
+      "claim": "Для магістерського рівня в складі робочої групи має бути щонайменше один доктор наук та/або професор.",
+      "aiVerdict": "supported",
+      "documentId": "lute_regulations_2026_pdf_11",
+      "pageNumber": 4,
+      "evidenceQuote": "бути не менш як три особи зі складу НПП, які мають науковий ступінь та вчене звання, з них один доктор наук та/або професор."
+    },
+    {
+      "id": "pilot-q12",
+      "claimId": "c01",
+      "claim": "Склад робочих груп за всіма освітніми програмами затверджується наказом ректора.",
+      "aiVerdict": "supported",
+      "documentId": "lute_regulations_2026_pdf_11",
+      "pageNumber": 5,
+      "evidenceQuote": "Склад робочих груп за всіма освітніми програмами, за якими здійснюється підготовка фахівців в ЛТЕУ, затверджується наказом ректора."
+    },
+    {
+      "id": "pilot-q13",
+      "claimId": "c01",
+      "claim": "Робочі групи забезпечують своєчасне рецензування освітніх програм.",
+      "aiVerdict": "supported",
+      "documentId": "lute_regulations_2026_pdf_11",
+      "pageNumber": 6,
+      "evidenceQuote": "Забезпечують своєчасне рецензування освітніх програм."
+    },
+    {
+      "id": "pilot-q14",
+      "claimId": "c01",
+      "claim": "Гарант та члени робочої групи взаємодіють з навчальним відділом університету.",
+      "aiVerdict": "supported",
+      "documentId": "lute_regulations_2026_pdf_11",
+      "pageNumber": 7,
+      "evidenceQuote": "діяльності взаємодіють з кафедрами Університету, навчальним відділом,"
+    },
+    {
+      "id": "pilot-q15",
+      "claimId": "c01",
+      "claim": "Положення набирає чинності з дати введення його в дію наказом ректора.",
+      "aiVerdict": "supported",
+      "documentId": "lute_regulations_2026_pdf_11",
+      "pageNumber": 7,
+      "evidenceQuote": "Це Положення в повному обсязі набирає чинності з дати введення його в дію наказом ректора Університету."
+    },
+    {
+      "id": "pilot-q16",
+      "claimId": "c01",
+      "claim": "Методична робота спрямована на підвищення якості освітньої діяльності та підготовки фахівців.",
+      "aiVerdict": "supported",
+      "documentId": "lute_regulations_2026_pdf_17",
+      "pageNumber": 3,
+      "evidenceQuote": "спрямована на вирішення завдань з підвищення якості освітньої діяльності та якості підготовки фахівців"
+    },
+    {
+      "id": "pilot-q17",
+      "claimId": "c01",
+      "claim": "Студентоцентризм належить до основних принципів методичної роботи.",
+      "aiVerdict": "supported",
+      "documentId": "lute_regulations_2026_pdf_17",
+      "pageNumber": 4,
+      "evidenceQuote": "пріоритет знань та моральних цінностей; студентоцентризм, гнучкість"
+    },
+    {
+      "id": "pilot-q18",
+      "claimId": "c01",
+      "claim": "Проведення відкритих занять належить до основних форм методичної роботи.",
+      "aiVerdict": "supported",
+      "documentId": "lute_regulations_2026_pdf_17",
+      "pageNumber": 5,
+      "evidenceQuote": "проведення загальноуніверситетських, факультетських та кафедральних відкритих занять;"
+    },
+    {
+      "id": "pilot-q19",
+      "claimId": "c01",
+      "claim": "Координацію напрямів методичної роботи здійснюють перший проректор та науково-методична рада університету.",
+      "aiVerdict": "supported",
+      "documentId": "lute_regulations_2026_pdf_17",
+      "pageNumber": 5,
+      "evidenceQuote": "Координацію й керівництво напрямами методичної роботи в Університеті здійснює перший проректор та науково-методична рада Університету."
+    },
+    {
+      "id": "pilot-q20",
+      "claimId": "c01",
+      "claim": "Науково-методична рада є дорадчим органом університету.",
+      "aiVerdict": "supported",
+      "documentId": "lute_regulations_2026_pdf_17",
+      "pageNumber": 6,
+      "evidenceQuote": "Науково-методична рада Університету (далі – НМРУ) є дорадчим органом"
+    },
+    {
+      "id": "pilot-q21",
+      "claimId": "c01",
+      "claim": "Персональний склад науково-методичної ради затверджується наказом ректора.",
+      "aiVerdict": "supported",
+      "documentId": "lute_regulations_2026_pdf_17",
+      "pageNumber": 7,
+      "evidenceQuote": "Персональний склад науково-методичної ради Університету затверджується наказом ректора."
+    },
+    {
+      "id": "pilot-q22",
+      "claimId": "c01",
+      "claim": "Засідання науково-методичної комісії факультету відбуваються не рідше одного разу на місяць.",
+      "aiVerdict": "supported",
+      "documentId": "lute_regulations_2026_pdf_17",
+      "pageNumber": 8,
+      "evidenceQuote": "Засідання НМКФ відбуваються не рідше одного разу на місяць."
+    },
+    {
+      "id": "pilot-q23",
+      "claimId": "c01",
+      "claim": "Керівництво методичною роботою на кафедрі здійснює завідувач кафедри.",
+      "aiVerdict": "supported",
+      "documentId": "lute_regulations_2026_pdf_17",
+      "pageNumber": 10,
+      "evidenceQuote": "Керівництво методичною роботою на кафедрі здійснює завідувач кафедри."
+    },
+    {
+      "id": "pilot-q24",
+      "claimId": "c01",
+      "claim": "Силабус роз’яснює взаємну відповідальність викладача і здобувача вищої освіти.",
+      "aiVerdict": "supported",
+      "documentId": "lute_regulations_2026_pdf_17",
+      "pageNumber": 15,
+      "evidenceQuote": "Силабус – це документ, в якому роз’яснюється взаємна відповідальністьвикладача і здобувача вищої освіти.",
+      "note": "Native text joins two words; literal quote retained."
+    },
+    {
+      "id": "pilot-q25",
+      "claimId": "c01",
+      "claim": "Структура силабуса включає систему оцінювання та вимоги.",
+      "aiVerdict": "supported",
+      "documentId": "lute_regulations_2026_pdf_17",
+      "pageNumber": 16,
+      "evidenceQuote": "Системи оцінювання та вимог."
+    },
+    {
+      "id": "pilot-q26",
+      "claimId": "c01",
+      "claim": "У ЛТЕУ всі дисципліни без винятку завжди викладаються лише англійською мовою.",
+      "aiVerdict": "contradicted",
+      "documentId": "lute_regulations_2026_pdf_7",
+      "pageNumber": 1,
+      "evidenceQuote": "мовою викладання в Університеті є державна мова."
+    },
+    {
+      "id": "pilot-q27",
+      "claimId": "c01",
+      "claim": "Науково-методична комісія факультету проводить засідання не частіше ніж раз на рік.",
+      "aiVerdict": "contradicted",
+      "documentId": "lute_regulations_2026_pdf_17",
+      "pageNumber": 8,
+      "evidenceQuote": "Засідання НМКФ відбуваються не рідше одного разу на місяць."
+    },
+    {
+      "id": "pilot-q28",
+      "claimId": "c01",
+      "claim": "У трьох відібраних документах зазначена точна вартість контрактного навчання на магістратурі ЛТЕУ у 2026 році.",
+      "aiVerdict": "unsupported",
+      "documentId": null,
+      "pageNumber": null,
+      "evidenceQuote": null,
+      "note": "Exact tuition amount not located in the three candidate PDFs; not university-wide absence."
+    },
+    {
+      "id": "pilot-q29",
+      "claimId": "c01",
+      "claim": "Положення про методичну роботу 2023 року називає прізвище чинного у листопаді 2026 року голови науково-методичної ради.",
+      "aiVerdict": "unsupported",
+      "documentId": null,
+      "pageNumber": null,
+      "evidenceQuote": null,
+      "note": "2023 regulation identifies the first vice-rector as chair, not the November 2026 incumbent."
+    }
+  ]
+}
