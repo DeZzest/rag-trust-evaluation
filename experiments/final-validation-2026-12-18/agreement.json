@@ -1,0 +1,37 @@
+{
+  "n": 29,
+  "matches": 24,
+  "disagreements": 5,
+  "observedAgreement": 0.8275862068965517,
+  "expectedAgreement": 0.6694411414982164,
+  "cohenKappa": 0.4784172661870504,
+  "matrixRowsAColumnsB": {
+    "supported": {
+      "supported": 22,
+      "contradicted": 0,
+      "unsupported": 0,
+      "uncertain": 2
+    },
+    "contradicted": {
+      "supported": 0,
+      "contradicted": 2,
+      "unsupported": 0,
+      "uncertain": 0
+    },
+    "unsupported": {
+      "supported": 0,
+      "contradicted": 0,
+      "unsupported": 0,
+      "uncertain": 1
+    },
+    "uncertain": {
+      "supported": 1,
+      "contradicted": 0,
+      "unsupported": 1,
+      "uncertain": 0
+    }
+  },
+  "frozenHash": "320714945d35fac196e6bdb2bdc3435efea3d706f5913351858d21bc94321f5a",
+  "corpusSnapshotId": "sha256:d0e4748379c00012deeeaa3ba140ac187def2c7a381a468d5fcdb18d42a295db",
+  "note": "Before author adjudication; human independence author-reported."
+}

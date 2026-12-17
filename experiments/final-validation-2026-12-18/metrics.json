@@ -1,0 +1,112 @@
+{
+  "datasetId": "lute-pilot-29-dec17",
+  "corpusSnapshotId": "sha256:d0e4748379c00012deeeaa3ba140ac187def2c7a381a468d5fcdb18d42a295db",
+  "frozenHash": "320714945d35fac196e6bdb2bdc3435efea3d706f5913351858d21bc94321f5a",
+  "experimentCommit": "3543f868e23b07f9e9e8906b7b773ad949a622f9",
+  "runId": "2026-12-17T23:14:44.985Z",
+  "methodId": "fixed-claim-v2-schema",
+  "model": "llama3.2:latest",
+  "modelDigest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+  "ollama": "0.16.1",
+  "numCtx": 32768,
+  "temperature": 0,
+  "seed": 42,
+  "numPredict": 768,
+  "expected": 29,
+  "available": 29,
+  "unavailable": 0,
+  "coverage": 1,
+  "firstAttempt": {
+    "available": 0,
+    "unavailable": 29,
+    "issues": {
+      "claim_grounding_invalid_schema": 7,
+      "claim_grounding_invalid_claims": 22
+    },
+    "metrics": null
+  },
+  "rawModelVerdicts": {
+    "supported": 29
+  },
+  "finalVerdicts": {
+    "supported": 10,
+    "uncertain": 19
+  },
+  "evidenceDowngrades": 19,
+  "correct": 9,
+  "accuracy": 0.3103448275862069,
+  "macroF1": 0.1285714285714286,
+  "weightedF1": 0.44334975369458135,
+  "perClass": {
+    "supported": {
+      "precision": 0.9,
+      "recall": 0.36,
+      "f1": 0.5142857142857143,
+      "support": 25,
+      "predicted": 10,
+      "tp": 9,
+      "fp": 1,
+      "fn": 16
+    },
+    "contradicted": {
+      "precision": 0,
+      "recall": 0,
+      "f1": 0,
+      "support": 2,
+      "predicted": 0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 2
+    },
+    "unsupported": {
+      "precision": 0,
+      "recall": 0,
+      "f1": 0,
+      "support": 2,
+      "predicted": 0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 2
+    },
+    "uncertain": {
+      "precision": 0,
+      "recall": 0,
+      "f1": 0,
+      "support": 0,
+      "predicted": 19,
+      "tp": 0,
+      "fp": 19,
+      "fn": 0
+    }
+  },
+  "confusionMatrix": {
+    "supported": {
+      "supported": 9,
+      "contradicted": 0,
+      "unsupported": 0,
+      "uncertain": 16
+    },
+    "contradicted": {
+      "supported": 1,
+      "contradicted": 0,
+      "unsupported": 0,
+      "uncertain": 1
+    },
+    "unsupported": {
+      "supported": 0,
+      "contradicted": 0,
+      "unsupported": 0,
+      "uncertain": 2
+    },
+    "uncertain": {
+      "supported": 0,
+      "contradicted": 0,
+      "unsupported": 0,
+      "uncertain": 0
+    }
+  },
+  "missedContradictions": 2,
+  "contradictionMissRate": 1,
+  "sumElapsedMs": 1666604,
+  "note": "Fixed claims with identical frozen source pools, no retrieval or answer generation. Zero denominator mapped to 0 by program convention; gold has zero uncertain cases. No generalization from this small imbalanced pilot."
+}

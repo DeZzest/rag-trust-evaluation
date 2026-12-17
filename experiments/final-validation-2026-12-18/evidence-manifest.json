@@ -1,0 +1,15 @@
+{
+  "scope": "Original files retained byte-for-byte in private local handoff, not uploaded to public repository; public results are derived summaries with pseudonymous A/B labels. Exact snapshot manifest is included here.",
+  "files": {
+    "final-validation.zip": "ca2094bb9f939fd4e5ff7df9e316d7d2295f19532a9a7eef5ec9a4201d76b096",
+    "classifier-run-01.zip": "9450979d1600c969d0e8cd00f6aa97b953d3c6a061a070e04648eeada285e57d",
+    "classifier-run-02.zip": "2bdef8db517ff6ddd9d64a890530063c0f11270284d09a574c71567fa3c23e0e",
+    "rater-A-filled.json": "cd13f6432d418fbca90494b9c0b57c685064a3ac169f546183d81c324bd44ec8",
+    "rater-B-filled.json": "5ace2749787ac1f5d33307e033d58255dc9036320758e65c9f0b73572b1b667e",
+    "adjudication-filled.json": "4d35d001b4f50abcec0d18e1392a9c8f626e95b974ee8449ed528bf952d55673",
+    "runner.cjs": "359168ce1222b0dccf53911d98c7ff26833d7953a80c89504707dae104b9fb52",
+    "snapshot_manifest.json": "c89229ba3090bab96e3d9f57f02676307943e897f0506a6f5cc33c6224bd47c1",
+    "T1.json": "f26cf1b8c21413b93ab1fecd1960587356f2ff4822e87250c886bd6e9bdcbfc1",
+    "figure-3-3-T1.png": "5e6654cea8d5a73c64ac292010821681e844220c74a4537120d52376008fbbfd"
+  }
+}
