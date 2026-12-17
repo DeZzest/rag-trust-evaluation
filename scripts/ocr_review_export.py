@@ -109,6 +109,17 @@ def validate_staging(staging: object) -> dict:
     return obj
 
 
+def validate_archived_year(year: object, version: str, pdf_sha: str, note: object) -> int | None:
+    """An undated archive is identified by its exact bytes, never a guessed year."""
+    if year is None:
+        if version != "archived-sha256:" + pdf_sha or not isinstance(note, str) or not note.strip():
+            fail("unknown year requires explicit archived-sha256 version and evidence note")
+        return None
+    if type(year) is not int or not 1900 <= year <= 2200:
+        fail("review: verifiedDocumentYear must be a reviewed four-digit year")
+    return year
+
+
 def validate_review(staging: dict, review_input: object, staging_file_hash: str,
                     pdf_bytes: bytes) -> tuple[dict, list[dict]]:
     review = record(review_input, "review")
@@ -123,9 +134,10 @@ def validate_review(staging: dict, review_input: object, staging_file_hash: str,
         fail("review: original PDF SHA-256 mismatch")
 
     version = clean_metadata(review.get("documentVersion"), "documentVersion")
-    year = review.get("verifiedDocumentYear")
-    if type(year) is not int or not 1900 <= year <= 2200:
-        fail("review: verifiedDocumentYear must be a reviewed four-digit year")
+    if "verifiedDocumentYear" not in review:
+        fail("review: explicitly declare verifiedDocumentYear, null for undated archive")
+    year = review["verifiedDocumentYear"]
+    validate_archived_year(year, version, pdf_hash, review.get("versionEvidenceNote"))
     version_note = string(review.get("versionEvidenceNote"), "versionEvidenceNote")
     reviewer = string(review.get("versionReviewerId"), "versionReviewerId")
     category = string(review.get("category"), "category")
@@ -208,7 +220,7 @@ def render_structured(staging: dict, version: dict, decisions: list[dict]) -> st
     heading = clean_metadata(staging["documentTitle"], "documentTitle")
     lines = [
         f"Document: {heading}", f"Source: {source}",
-        f"Year: {version['verifiedDocumentYear']}",
+        f"Year: {version['verifiedDocumentYear'] if version['verifiedDocumentYear'] is not None else 'unknown'}",
         f"Category: {version['category']}",
         f"URL: {staging['sourceUrl']}",
         f"ScrapedAt: {staging.get('sourceScrapedAt') or 'unknown'}", "",

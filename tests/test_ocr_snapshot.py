@@ -73,7 +73,7 @@ class SyntheticWorkspace:
             "documentId": doc_id,
             "sourcePdfSha256": h(pdf_bytes),
             "stagingSha256": h(staging_bytes),
-            "documentVersion": "fictional-approved-v1",
+            "documentVersion": "fictional-approved-v1" if year is not None else "archived-sha256:" + h(pdf_bytes),
             "verifiedDocumentYear": year,
             "versionEvidenceNote": "Synthetic version note; never a real legal verification",
             "versionReviewerId": "fictional-version-reviewer",
@@ -103,6 +103,26 @@ class SyntheticWorkspace:
 
 
 class CorpusSnapshotTests(unittest.TestCase):
+    def test_explicit_undated_archive(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            w = SyntheticWorkspace(Path(tmp))
+            folder, pdf, _ = w.add_document("fictional_pdf_1", year=None)
+            data, manifest = snapshot.prepare_snapshot(w.manifest_bytes(), w.raw_pdf, [folder])
+            out = Path(tmp) / "snapshot"
+            snapshot.export_snapshot(out, data, manifest)
+            result = verifier.verify_snapshot_directory(out)
+            self.assertTrue(result["valid"])
+            self.assertIsNone(json.loads(manifest)["documents"][0]["verifiedDocumentYear"])
+            for row in data.splitlines():
+                md = json.loads(row)["metadata"]
+                self.assertNotIn("year", md)
+                self.assertNotIn("verifiedDocumentYear", md)
+                self.assertEqual(md["documentVersion"], "archived-sha256:" + h(pdf.read_bytes()))
+            with self.assertRaises(ValueError):
+                exporter.validate_archived_year(None, "invented-version", h(pdf.read_bytes()), "note")
+            with self.assertRaises(ValueError):
+                exporter.validate_archived_year(None, "archived-sha256:" + h(pdf.read_bytes()), h(pdf.read_bytes()), "")
+
     def test_stable_snapshot_independent_of_input_order(self):
         with tempfile.TemporaryDirectory() as tmp:
             w = SyntheticWorkspace(Path(tmp))

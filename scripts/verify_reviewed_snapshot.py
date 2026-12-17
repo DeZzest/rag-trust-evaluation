@@ -11,6 +11,7 @@ import json
 import sys
 from pathlib import Path
 
+from ocr_review_export import validate_archived_year
 from assemble_reviewed_snapshot import (
     SNAPSHOT_SCHEMA, SAFE_ID, canonical_bytes, check_sha, name, obj, sha256, year_value
 )
@@ -45,7 +46,11 @@ def verify_snapshot_directory(folder: Path) -> dict:
         names.add(doc_id)
         previous_doc = doc_id
         name(doc.get("documentVersion"), "documentVersion")
-        year_value(doc.get("verifiedDocumentYear"), "verifiedDocumentYear")
+        if "verifiedDocumentYear" not in doc:
+            raise ValueError("snapshot: missing explicit year")
+        validate_archived_year(doc["verifiedDocumentYear"], doc["documentVersion"],
+                               check_sha(doc.get("sourcePdfSha256"), "sourcePdfSha256"),
+                               doc.get("versionEvidenceNote"))
         for key in ("sourcePdfSha256", "exportedTextSha256", "reviewedProvenanceSha256",
                     "stagingFileSha256", "reviewFileSha256"):
             check_sha(doc.get(key), key)
@@ -90,6 +95,8 @@ def verify_snapshot_directory(folder: Path) -> dict:
             or md.get("sourcePdfSha256") != doc["sourcePdfSha256"]
             or md.get("documentVersion") != doc["documentVersion"]
             or md.get("year") != doc["verifiedDocumentYear"]
+            or md.get("verifiedDocumentYear") != doc["verifiedDocumentYear"]
+            or (doc["verifiedDocumentYear"] is None and ("year" in md or "verifiedDocumentYear" in md))
             or md.get("reviewedTextSha256") is None
             or md.get("reviewStatus") != "approved"):
             raise ValueError("snapshot: metadata provenance mismatch")
