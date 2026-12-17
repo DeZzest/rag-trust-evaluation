@@ -1,0 +1,72 @@
+{
+  "schemaVersion": "full-trust-sensitivity-input/1",
+  "provenance": "UNFILLED: transcribe exact inputs from table 3.6 or original scenario code/log. Null is missing, not 0.",
+  "scenarios": [
+    {
+      "id": "S1",
+      "faithfulness": null,
+      "precision": null,
+      "semanticSimilarity": null,
+      "referenceAvailable": null,
+      "citationCoverage": null,
+      "citationValidity": null,
+      "citationInvalidAfterRetry": null,
+      "sourceNote": null
+    },
+    {
+      "id": "S2",
+      "faithfulness": null,
+      "precision": null,
+      "semanticSimilarity": null,
+      "referenceAvailable": null,
+      "citationCoverage": null,
+      "citationValidity": null,
+      "citationInvalidAfterRetry": null,
+      "sourceNote": null
+    },
+    {
+      "id": "S3",
+      "faithfulness": null,
+      "precision": null,
+      "semanticSimilarity": null,
+      "referenceAvailable": null,
+      "citationCoverage": null,
+      "citationValidity": null,
+      "citationInvalidAfterRetry": null,
+      "sourceNote": null
+    },
+    {
+      "id": "S4",
+      "faithfulness": null,
+      "precision": null,
+      "semanticSimilarity": null,
+      "referenceAvailable": null,
+      "citationCoverage": null,
+      "citationValidity": null,
+      "citationInvalidAfterRetry": null,
+      "sourceNote": null
+    },
+    {
+      "id": "S5",
+      "faithfulness": null,
+      "precision": null,
+      "semanticSimilarity": null,
+      "referenceAvailable": null,
+      "citationCoverage": null,
+      "citationValidity": null,
+      "citationInvalidAfterRetry": null,
+      "sourceNote": null
+    },
+    {
+      "id": "S6",
+      "faithfulness": null,
+      "precision": null,
+      "semanticSimilarity": null,
+      "referenceAvailable": null,
+      "citationCoverage": null,
+      "citationValidity": null,
+      "citationInvalidAfterRetry": null,
+      "sourceNote": null
+    }
+  ]
+}

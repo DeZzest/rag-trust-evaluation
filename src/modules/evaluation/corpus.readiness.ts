@@ -56,14 +56,17 @@ export function auditCorpusReadiness(
     throw new Error("readiness: invalid annotation queue schema");
   }
   const expectedHash = sha256(ingestedJsonl);
-  if (queue.ingestedSha256 !== expectedHash ||
-      queue.corpusSnapshotId !== "sha256:" + expectedHash) {
+  if (queue.ingestedSha256 !== expectedHash) {
     throw new Error("readiness: corpus snapshot SHA-256 mismatch");
   }
 
   const rows = ingestedJsonl.split(/\r?\n/).filter(s => s.trim());
   if (rows.length === 0) throw new Error("readiness: empty corpus");
 
+  // Reviewed snapshot identity describes source provenance, not JSONL bytes.
+  // Legacy identity remains the exact JSONL hash. Check both independently.
+  const taggedIds = new Set<string>();
+  let untagged = false;
   const docIds = new Set<string>();
   const urls = new Set<string>();
   const pdfDocIds = new Set<string>();
@@ -82,6 +85,14 @@ export function auditCorpusReadiness(
     const row = record(parsed);
     const md = record(row?.metadata);
     if (!md) throw new Error("readiness: missing metadata at line " + (i + 1));
+    const tag = md.corpusSnapshotId;
+    if (tag === undefined || tag === null) untagged = true;
+    else {
+      if (typeof tag !== "string" || !/^sha256:[a-f0-9]{64}$/.test(tag)) {
+        throw new Error("readiness: invalid corpus snapshot identity");
+      }
+      taggedIds.add(tag);
+    }
     const docId = nonempty(md.documentId, "readiness.documentId");
     const body = nonempty(row?.text, "readiness.text");
     docIds.add(docId);
@@ -101,6 +112,10 @@ export function auditCorpusReadiness(
     }
   }
 
+  if (taggedIds.size > 1 || (taggedIds.size > 0 && untagged) ||
+      queue.corpusSnapshotId !== ([...taggedIds][0] ?? ("sha256:" + expectedHash))) {
+    throw new Error("readiness: corpus snapshot SHA-256 mismatch");
+  }
   if (!Array.isArray(queue.cases) || queue.cases.length === 0) {
     throw new Error("readiness: queue has no cases");
   }

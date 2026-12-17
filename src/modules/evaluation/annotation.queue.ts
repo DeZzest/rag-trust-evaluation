@@ -11,6 +11,8 @@ export interface CandidateSource {
   text: string;
   contentSha256: string;
   ingestedLineNumber: number;
+  pageNumber?: number;
+  documentVersion?: string;
   versionVerified: false;
 }
 
@@ -140,6 +142,9 @@ function parseChunks(jsonl: string): ParsedCorpus {
         text: body,
         contentSha256,
         ingestedLineNumber: i + 1,
+        ...(typeof md.pageNumber === "number" && Number.isInteger(md.pageNumber) && md.pageNumber > 0
+          ? { pageNumber: md.pageNumber } : {}),
+        ...(optionalText(md.documentVersion) ? { documentVersion: optionalText(md.documentVersion) } : {}),
         versionVerified: false,
       },
     });
@@ -160,8 +165,8 @@ export function prepareAnnotationQueue(
   queriesJson: string,
   maxPerDocument = 4
 ): AnnotationQueue {
-  if (!Number.isInteger(maxPerDocument) || maxPerDocument < 1 || maxPerDocument > 25) {
-    throw new Error("maxPerDocument must be an integer between 1 and 25");
+  if (!Number.isInteger(maxPerDocument) || maxPerDocument < 1 || maxPerDocument > 1000) {
+    throw new Error("maxPerDocument must be an integer between 1 and 1000");
   }
   let input: unknown;
   try {
