@@ -165,8 +165,8 @@ export function prepareAnnotationQueue(
   queriesJson: string,
   maxPerDocument = 4
 ): AnnotationQueue {
-  if (!Number.isInteger(maxPerDocument) || maxPerDocument < 1 || maxPerDocument > 25) {
-    throw new Error("maxPerDocument must be an integer between 1 and 25");
+  if (!Number.isInteger(maxPerDocument) || maxPerDocument < 1 || maxPerDocument > 1000) {
+    throw new Error("maxPerDocument must be an integer between 1 and 1000");
   }
   let input: unknown;
   try {

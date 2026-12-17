@@ -1,6 +1,7 @@
 import fs from "fs";
 import path from "path";
 import crypto from "crypto";
+import { execFileSync } from "child_process";
 import { prepareAnnotationQueue } from "./annotation.queue";
 import { auditCorpusReadiness } from "./corpus.readiness";
 import { buildAdjudicatedGold } from "./annotation.review";
@@ -13,17 +14,32 @@ const save=(p:string,d:unknown)=>fs.writeFileSync(p,JSON.stringify(d,null,2)+"\n
 function main(){
   const [cmd,a,b,c,d,e]=process.argv.slice(2);
   if(cmd==="prepare"){
-    // Run corpus:verify separately first; this verifies exact JSONL/queue binding.
+    // Verify the real snapshot, not merely the presence of a tag.
+    if(path.basename(a)!=="ingested_corpus.jsonl") throw Error("Expected verified snapshot ingested_corpus.jsonl");
+    const verified=JSON.parse(execFileSync("python",["scripts/verify_reviewed_snapshot.py","--snapshot-dir",path.dirname(a)],{encoding:"utf8"}));
     const raw=fs.readFileSync(a,"utf8"), draft=read(b), queries=fs.readFileSync("data/benchmark/pilot-eval-queries.json","utf8");
+    if(verified.valid!==true||verified.ingestedSha256!==hash(raw)) throw Error("Snapshot bytes changed after verification");
+    const sourceRows=raw.trim().split(/\r?\n/).map(line=>JSON.parse(line));
+    const pageCounts:Record<string,number>={lute_regulations_2026_pdf_7:2,lute_regulations_2026_pdf_11:9,lute_regulations_2026_pdf_17:17};
+    // Out-of-scope claims require complete coverage of the selected 3 PDFs.
+    // Do not silently turn an excluded/omitted page into evidence of absence.
+    for(const [doc,n] of Object.entries(pageCounts)){
+      const pages=new Set(sourceRows.filter(r=>r.metadata.documentId===doc).map(r=>r.metadata.pageNumber));
+      if(pages.size!==n||Array.from({length:n},(_,i)=>i+1).some(p=>!pages.has(p))) throw Error("Missing reviewed page in "+doc);
+    }
+    if(sourceRows.some(r=>!Object.prototype.hasOwnProperty.call(pageCounts,r.metadata.documentId))) throw Error("Unexpected source outside frozen three-PDF selection");
     if(draft.status!=="human_frozen_for_independent_rating") throw Error("Freeze claims/source selection manually first; draft is not gold");
-    const queue=prepareAnnotationQueue(raw,queries,25);
+    const queue=prepareAnnotationQueue(raw,queries,1000);
+    if(queue.corpusSnapshotId!==verified.corpusSnapshotId) throw Error("Queue snapshot mismatch");
     const report=auditCorpusReadiness(raw,queue);
     if(queue.cases.length!==29||report.queue.casesWithoutCandidates||report.queue.missingDocumentReferences) throw Error("29 complete source pools required");
     if(raw.trim().split(/\r?\n/).some(line=>{const md=JSON.parse(line).metadata;return !md.corpusSnapshotId||md.reviewStatus!=="approved"||!md.documentVersion||!md.pageNumber;})) throw Error("Reviewed snapshot rows required");
     const cases=queue.cases.map(q=>{
       const p=draft.cases.find((x:any)=>x.id===q.id);
       if(!p||p.query!==q.query||!p.claims?.length||!p.claims.every((x:any)=>typeof x.text==="string"&&x.text.trim())) throw Error("Frozen claim mismatch "+q.id);
-      // Retain all document candidates; no automatic gold relevance labels.
+      // Ensure the cap/dedup cannot silently drop evidence in this pilot.
+      const expectedRows=sourceRows.filter(r=>q.expectedDocumentIds.includes(r.metadata.documentId));
+      if(q.candidateSources.length!==expectedRows.length) throw Error("Incomplete source pool "+q.id);
       const sources=q.candidateSources.map(s=>({sourceId:s.id,documentId:s.documentId,pageNumber:s.pageNumber??null,documentVersion:s.documentVersion??null,text:s.text}));
       return {id:q.id,query:q.query,split:p.split,sourceVersions:sources.map(s=>({sourceId:s.sourceId,documentVersion:s.documentVersion,verificationNote:null})),sources,
         claims:p.claims.map((x:any)=>({id:x.id,text:x.text,verdict:null}))};
@@ -62,9 +78,18 @@ function main(){
       })};
     const result=buildAdjudicatedGold(queue,review);
     save(e,result.gold);save(e+".agreement.json",result.agreement);save(e+".review.json",review);
+    save(e+".predictions.template.json",{
+      schemaVersion:"claim-predictions/1",datasetId:result.gold.datasetId,corpusSnapshotId:result.gold.corpusSnapshotId,
+      runId:"",methodId:"",modelId:"",evaluationMode:"gold_claim_classification",configuration:{},
+      predictions:result.gold.cases.flatMap(x=>x.claims.map(y=>({caseId:x.id,claimId:y.id,verdict:null,issue:"not_run"})))
+    });
   } else if(cmd==="score"){
     const gold=validateGoldBenchmark(read(a)),batch=read(b);
-    if(batch.datasetId!==gold.datasetId||batch.corpusSnapshotId!==gold.corpusSnapshotId)throw Error("Prediction identity mismatch");
+    if(batch.schemaVersion!=="claim-predictions/1"||batch.datasetId!==gold.datasetId||batch.corpusSnapshotId!==gold.corpusSnapshotId||
+      !["gold_claim_classification","aligned_rag_claims"].includes(batch.evaluationMode)||
+      ![batch.runId,batch.methodId,batch.modelId].every(x=>typeof x==="string"&&x.trim())||
+      !batch.configuration||typeof batch.configuration!=="object"||Array.isArray(batch.configuration)||!Object.keys(batch.configuration).length||
+      !Array.isArray(batch.predictions))throw Error("Prediction identity/configuration mismatch");
     const expected=new Set(gold.cases.flatMap(x=>x.claims.map(y=>JSON.stringify([x.id,y.id]))));
     const found=new Map<string,any>();
     for(const p of batch.predictions){const key=JSON.stringify([p.caseId,p.claimId]);if(!expected.has(key)||found.has(key))throw Error("Unknown/duplicate prediction");found.set(key,p);}
