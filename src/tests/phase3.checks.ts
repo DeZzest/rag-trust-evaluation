@@ -387,7 +387,7 @@ function testSensitivityArithmetic() {
   const empty=sensitivity({schemaVersion:"full-trust-sensitivity-input/1",scenarios:blank});
   assert.equal(empty.computedRows,0);
   assert.equal(empty.rows.length,18);
-  assert.ok(empty.rows.every(r=>r.finalScore===null));
+  assert.ok(empty.rows.every((r: {finalScore:number|null})=>r.finalScore===null));
   const synthetic=blank.map(s=>({...s,faithfulness:.95,precision:0,semanticSimilarity:.8,referenceAvailable:true,citationCoverage:1,citationValidity:1,citationInvalidAfterRetry:true,sourceNote:"Synthetic fixture only"}));
   const r=sensitivity({schemaVersion:"full-trust-sensitivity-input/1",scenarios:synthetic});
   assert.equal(r.computedRows,18);
@@ -396,7 +396,7 @@ function testSensitivityArithmetic() {
   assert.ok(Math.abs(r.rows[2].beforeCompensation!-.62)<1e-12);
   assert.ok(Math.abs(r.rows[0].afterCompensation!-.75)<1e-12);
   assert.ok(Math.abs(r.rows[1].afterCompensation!-.772)<1e-12);
-  assert.ok(r.rows.every(x=>x.finalScore===.6));
+  assert.ok(r.rows.every((x: {finalScore:number|null})=>x.finalScore===.6));
 }
 function run() {
   testSensitivityArithmetic();
